@@ -1,0 +1,302 @@
+.screen {
+  width: calc(800 * var(--u));
+  height: calc(640 * var(--u));
+  min-width: calc(800 * var(--u));
+  min-height: calc(640 * var(--u));
+  position: relative;
+  background-color: #000000;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.background {
+  background-color: #000000;
+  border: calc(1 * var(--u)) solid #00000033;
+  height: calc(640 * var(--u));
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: calc(800 * var(--u));
+}
+
+.blueCircle {
+  background-color: #001374;
+  border-radius: calc(310 * var(--u));
+  box-shadow: 0 calc(4 * var(--u)) calc(4 * var(--u)) #ffffff40;
+  height: calc(620 * var(--u));
+  left: calc(55 * var(--u));
+  position: absolute;
+  top: calc(10 * var(--u));
+  width: calc(620 * var(--u));
+}
+
+/* Интерактивные круглые датчики */
+.gauge {
+  height: calc(220 * var(--u));
+  width: calc(220 * var(--u));
+  border-radius: 50%;
+  position: absolute;
+  cursor: pointer;
+  transform-origin: center center;
+  transition: transform 0.12s ease-out;
+  will-change: transform;
+  outline: none;
+  background: transparent;
+  touch-action: none;
+}
+
+.gauge:active,
+.gaugePressed {
+  transform: scale(0.95);
+}
+
+.gaugeTwo {
+  left: calc(389 * var(--u));
+  top: calc(250 * var(--u));
+}
+
+.gaugeOne {
+  left: calc(127 * var(--u));
+  top: calc(87 * var(--u));
+}
+
+.gaugeFace {
+  background-color: #fda800;
+  border-radius: 50%;
+  height: calc(220 * var(--u));
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: calc(220 * var(--u));
+}
+
+.flowRateTwo,
+.flowRateOne {
+  color: #cb34aa;
+  font-family: "Inter", "Roboto", Helvetica, Arial, sans-serif;
+  font-size: calc(30 * var(--u));
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: normal;
+  position: absolute;
+  text-shadow: 0 calc(4 * var(--u)) calc(4 * var(--u)) #00000040;
+  white-space: nowrap;
+  width: calc(97 * var(--u));
+}
+
+.flowRateTwo {
+  left: calc(61 * var(--u));
+  top: calc(30 * var(--u));
+}
+
+.flowRateOne {
+  left: calc(56 * var(--u));
+  top: calc(28 * var(--u));
+}
+
+.flowValue {
+  color: #cb34aa;
+  font-family: "Inter", "Roboto", Helvetica, Arial, sans-serif;
+  font-size: calc(30 * var(--u));
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.flowSpace {
+  font-size: calc(20 * var(--u));
+}
+
+.unit {
+  font-size: calc(12 * var(--u));
+}
+
+.ppmValueTwo,
+.ppmValueOne {
+  color: #468e40;
+  font-family: "Inter", "Roboto", Helvetica, Arial, sans-serif;
+  font-size: calc(60 * var(--u));
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: normal;
+  position: absolute;
+  text-shadow: 0 calc(4 * var(--u)) calc(4 * var(--u)) #00000040;
+  white-space: nowrap;
+}
+
+.ppmValueTwo {
+  left: calc(55 * var(--u));
+  top: calc(130 * var(--u));
+  width: calc(115 * var(--u));
+}
+
+.ppmValueOne {
+  left: calc(52 * var(--u));
+  top: calc(128 * var(--u));
+  width: calc(123 * var(--u));
+}
+
+.ppmValue {
+  color: #468e40;
+  font-family: "Inter", "Roboto", Helvetica, Arial, sans-serif;
+  font-size: calc(60 * var(--u));
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.gaugeNumberBackgroundTwo,
+.gaugeNumberBackgroundOne {
+  background-color: #2c2c2c;
+  border-radius: calc(40 * var(--u));
+  height: calc(80 * var(--u));
+  position: absolute;
+  width: calc(80 * var(--u));
+}
+
+.gaugeNumberBackgroundTwo {
+  left: calc(138 * var(--u));
+  top: calc(68 * var(--u));
+}
+
+.gaugeNumberBackgroundOne {
+  left: calc(135 * var(--u));
+  top: calc(58 * var(--u));
+}
+
+.gaugeNumberTwo,
+.gaugeNumberOne {
+  color: #f90808;
+  font-family: "Inter", "Roboto", Helvetica, Arial, sans-serif;
+  font-size: calc(60 * var(--u));
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: normal;
+  position: absolute;
+  text-shadow: 0 calc(4 * var(--u)) calc(4 * var(--u)) #00000040;
+  white-space: nowrap;
+  width: calc(39 * var(--u));
+}
+
+.gaugeNumberTwo {
+  left: calc(161 * var(--u));
+  top: calc(68 * var(--u));
+}
+
+.gaugeNumberOne {
+  left: calc(158 * var(--u));
+  top: calc(59 * var(--u));
+}
+
+/* Интерактивный треугольник + текст внутри него */
+.triangleButton {
+  position: absolute;
+  left: calc(146 * var(--u));
+  top: calc(331 * var(--u));
+  width: calc(220 * var(--u));
+  height: calc(230 * var(--u));
+  cursor: pointer;
+  transform-origin: center center;
+  transition: transform 0.12s ease-out;
+  will-change: transform;
+  outline: none;
+  touch-action: none;
+}
+
+.triangleButton:active,
+.trianglePressed {
+  transform: scale(0.95);
+}
+
+.polygon {
+  height: calc(230 * var(--u));
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: calc(220 * var(--u));
+  pointer-events: none;
+  filter: drop-shadow(0 calc(4 * var(--u)) calc(4 * var(--u)) #00000040);
+}
+
+.days {
+  color: #000000;
+  font-family: "Roboto", "Inter", Helvetica, Arial, sans-serif;
+  font-size: calc(36 * var(--u));
+  font-weight: 500;
+  left: calc(65 * var(--u));
+  letter-spacing: 0;
+  line-height: calc(36 * var(--u));
+  position: absolute;
+  text-align: center;
+  top: calc(88 * var(--u));
+  width: calc(110 * var(--u));
+  pointer-events: none;
+}
+
+.daysNumber {
+  font-family: var(--m3-display-small-emphasized-font-family);
+  font-size: var(--m3-display-small-emphasized-font-size);
+  font-style: var(--m3-display-small-emphasized-font-style);
+  font-weight: var(--m3-display-small-emphasized-font-weight);
+  letter-spacing: var(--m3-display-small-emphasized-letter-spacing);
+  line-height: var(--m3-display-small-emphasized-line-height);
+}
+
+.daysLabel {
+  font-family: var(--m3-title-large-emphasized-font-family);
+  font-size: var(--m3-title-large-emphasized-font-size);
+  font-style: var(--m3-title-large-emphasized-font-style);
+  font-weight: var(--m3-title-large-emphasized-font-weight);
+  letter-spacing: var(--m3-title-large-emphasized-letter-spacing);
+  line-height: var(--m3-title-large-emphasized-line-height);
+}
+
+.star {
+  height: calc(112 * var(--u));
+  left: calc(663 * var(--u));
+  position: absolute;
+  top: calc(33 * var(--u));
+  width: calc(112 * var(--u));
+  pointer-events: none;
+  filter: drop-shadow(0 calc(4 * var(--u)) calc(4 * var(--u)) #00000040);
+}
+
+.starCenter {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(153, 153, 153, 0.78) 100%
+  );
+  border-radius: calc(25 * var(--u));
+  box-shadow: inset 0 calc(4 * var(--u)) calc(4 * var(--u)) #00000040;
+  height: calc(50 * var(--u));
+  left: calc(694 * var(--u));
+  position: absolute;
+  top: calc(65 * var(--u));
+  width: calc(50 * var(--u));
+  pointer-events: none;
+}
+
+.dateTime {
+  color: #ff0505;
+  font-family: "Inter", "Roboto", Helvetica, Arial, sans-serif;
+  font-size: calc(36 * var(--u));
+  font-weight: 700;
+  left: calc(585 * var(--u));
+  letter-spacing: 0;
+  line-height: normal;
+  position: absolute;
+  text-align: center;
+  top: calc(532 * var(--u));
+}
+
+.greenBar {
+  background-color: #30b022;
+  border-radius: calc(6 * var(--u));
+  box-shadow: 0 calc(4 * var(--u)) calc(4 * var(--u)) #00000040;
+  height: calc(200 * var(--u));
+  left: calc(501 * var(--u));
+  position: absolute;
+  top: calc(-14 * var(--u));
+  transform: rotate(73deg);
+  width: calc(60 * var(--u));
+  pointer-events: none;
+}

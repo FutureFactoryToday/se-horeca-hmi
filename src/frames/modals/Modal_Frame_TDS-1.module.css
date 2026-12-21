@@ -1,0 +1,84 @@
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  padding: calc(16 * var(--u));
+}
+
+.modal {
+  background-color: #00b4aa;
+  border-radius: calc(4 * var(--u));
+  padding: calc(20 * var(--u)) calc(24 * var(--u)) calc(24 * var(--u));
+  width: fit-content;
+  height: fit-content;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(18 * var(--u));
+  box-shadow: 0 calc(6 * var(--u)) calc(16 * var(--u)) rgba(0, 0, 0, 0.45);
+}
+
+.lineTitle {
+  width: calc(420 * var(--u));
+  max-width: 100%;
+  min-height: calc(58 * var(--u));
+  padding: calc(8 * var(--u)) calc(16 * var(--u));
+  border-radius: calc(8 * var(--u));
+  box-shadow: 0 calc(3 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.25);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #000000;
+  font-family: "Inter", "Roboto", Helvetica, Arial, sans-serif;
+  font-size: calc(28 * var(--u));
+  font-weight: 700;
+  font-style: italic;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.description {
+  max-width: calc(460 * var(--u));
+  color: #000000;
+  font-family: "Inter", "Roboto", Helvetica, Arial, sans-serif;
+  font-size: calc(26 * var(--u));
+  font-weight: 700;
+  font-style: italic;
+  text-align: center;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.ppmButton {
+  width: calc(270 * var(--u));
+  max-width: 100%;
+  min-height: calc(62 * var(--u));
+  padding: calc(8 * var(--u)) calc(16 * var(--u));
+  border: none;
+  border-radius: calc(10 * var(--u));
+  background-color: #43b047;
+  box-shadow: 0 calc(3 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.25);
+  color: #000000;
+  font-family: "Inter", "Roboto", Helvetica, Arial, sans-serif;
+  font-size: calc(30 * var(--u));
+  font-weight: 700;
+  font-style: italic;
+  text-align: center;
+  line-height: 1.1;
+  cursor: pointer;
+  outline: none;
+  touch-action: none;
+  transition: transform 0.1s ease-out, filter 0.1s ease-out;
+}
+
+.ppmButton:active {
+  transform: scale(0.97);
+  filter: brightness(0.95);
+}

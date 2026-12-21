@@ -1,0 +1,48 @@
+:root {
+  /*
+   * Динамическая единица масштаба под базовый макет 800x640:
+   * 800 * 0.125vw = 100vw
+   * 640 * 0.15625vh = 100vh
+   * min() автоматически вписывает интерфейс в любое разрешение (в т.ч. 800x480).
+   */
+  --u: min(0.125vw, 0.15625vh);
+
+  --m3-display-small-emphasized-font-family: "Roboto", "Inter", Helvetica, Arial, sans-serif;
+  --m3-display-small-emphasized-font-size: calc(36 * var(--u));
+  --m3-display-small-emphasized-font-style: normal;
+  --m3-display-small-emphasized-font-weight: 500;
+  --m3-display-small-emphasized-letter-spacing: 0px;
+  --m3-display-small-emphasized-line-height: calc(44 * var(--u));
+
+  --m3-title-large-emphasized-font-family: "Roboto", "Inter", Helvetica, Arial, sans-serif;
+  --m3-title-large-emphasized-font-size: calc(22 * var(--u));
+  --m3-title-large-emphasized-font-style: normal;
+  --m3-title-large-emphasized-font-weight: 500;
+  --m3-title-large-emphasized-letter-spacing: 0px;
+  --m3-title-large-emphasized-line-height: calc(28 * var(--u));
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000000;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+p {
+  margin: 0;
+}
