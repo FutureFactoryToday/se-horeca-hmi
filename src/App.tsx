@@ -1,4 +1,4 @@
-import { useState, type PointerEvent, type MouseEvent } from 'react';
+import { useState, useEffect, type MouseEvent } from 'react';
 import classes from './App.module.css';
 import './global.css';
 import polygon2 from "./assets/Polygon 2.svg";
@@ -41,12 +41,29 @@ export default function App() {
   const [pressed, setPressed] = useState<'gaugeTwo' | 'gaugeOne' | 'triangle' | null>(null);
   const [isLineModalOpen, setIsLineModalOpen] = useState(false);
 
-  const bindPress = (key: 'gaugeTwo' | 'gaugeOne' | 'triangle') => ({
-    onPointerDown: (e: PointerEvent<HTMLDivElement>) => {
-      e.preventDefault();
+  useEffect(() => {
+    const prevent = (e: Event) => e.preventDefault();
+    document.addEventListener('contextmenu', prevent);
+    document.addEventListener('selectstart', prevent);
+    document.addEventListener('dragstart', prevent);
+    return () => {
+      document.removeEventListener('contextmenu', prevent);
+      document.removeEventListener('selectstart', prevent);
+      document.removeEventListener('dragstart', prevent);
+    };
+  }, []);
+
+  const bindPress = (
+    key: 'gaugeTwo' | 'gaugeOne' | 'triangle',
+    action?: () => void
+  ) => ({
+    onPointerDown: () => {
       setPressed(key);
     },
-    onPointerUp: () => setPressed(null),
+    onPointerUp: () => {
+      setPressed(null);
+      action?.();
+    },
     onPointerCancel: () => setPressed(null),
     onPointerLeave: () => setPressed(null),
     onContextMenu: (e: MouseEvent<HTMLDivElement>) => e.preventDefault(),
@@ -64,11 +81,10 @@ export default function App() {
         }`}
         role="button"
         tabIndex={0}
-        {...bindPress('gaugeTwo')}
-        onClick={() => {
+        {...bindPress('gaugeTwo', () => {
           console.log("Gauge 2 clicked");
           if (isConnected) send("gauge 2");
-        }}
+        })}
       >
         <div className={classes.gaugeFace} />
         <p className={classes.flowRateTwo}>
@@ -91,12 +107,11 @@ export default function App() {
         }`}
         role="button"
         tabIndex={0}
-        {...bindPress('gaugeOne')}
-        onClick={() => {
+        {...bindPress('gaugeOne', () => {
           console.log("Gauge 1 clicked");
           if (isConnected) send("gauge 1");
           setIsLineModalOpen(true);
-        }}
+        })}
       >
         <div className={classes.gaugeFace} />
         <p className={classes.flowRateOne}>
@@ -119,11 +134,10 @@ export default function App() {
         }`}
         role="button"
         tabIndex={0}
-        {...bindPress('triangle')}
-        onClick={() => {
+        {...bindPress('triangle', () => {
           console.log("Days/Triangle clicked");
           if (isConnected) send("days reset");
-        }}
+        })}
       >
         <img className={classes.polygon} alt="Polygon" src={polygon2} />
         <p className={classes.days}>
