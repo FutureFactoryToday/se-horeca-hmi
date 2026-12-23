@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import classes from './Modal_Frame_TDS-1.module.css';
 
-export interface ModalFrameProps {
-  /** Закрытие модального окна (управляется родителем) */
+export interface ModalFrameTDS1Props {
+  /** Закрытие модального окна */
   onClose?: () => void;
 }
 
-export default function Modal_Frame({ onClose }: ModalFrameProps) {
+export default function Modal_Frame_TDS_1({ onClose }: ModalFrameTDS1Props) {
   const [lineTitle] = useState("Линия №1");
   const [lineColor] = useState("#fbc02d");
   const [description] = useState("Уровень поддерживаемого солесодержания на линии");
@@ -14,7 +14,7 @@ export default function Modal_Frame({ onClose }: ModalFrameProps) {
   const [ppmUnit] = useState("ppm");
 
   const handlePpmClick = () => {
-    console.log("PPM button clicked (stub)");
+    console.log("TDS-1 PPM button clicked (stub)");
     // TODO: логика изменения значения / отправка команды
   };
 

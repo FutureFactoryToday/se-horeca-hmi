@@ -4,8 +4,10 @@ import './global.css';
 import polygon2 from "./assets/Polygon 2.svg";
 import star2 from "./assets/Star 2.svg";
 
-import Modal_Frame from './frames/modals/Modal_Frame_TDS-1';
+import Modal_Frame_TDS_1 from './frames/modals/Modal_Frame_TDS-1/Modal_Frame_TDS-1';
+import Modal_Frame_TDS_2 from './frames/modals/Modal_Frame_TDS-2/Modal_Frame_TDS-2';
 
+import Menu_Frame from './frames/Menu_Frame/Menu_Frame';
 // Заготовка под будущий хук связи с внешним миром:
 // import { useCncServer } from './hooks/useCncServer';
 
@@ -34,12 +36,29 @@ export default function App() {
   });
 
   const [daysCount] = useState(97);
-  const [currentTime] = useState("12:45");
-  const [currentDate] = useState("22.07.2026");
 
+  const [now, setNow] = useState(() => new Date());
+  const [colonVisible, setColonVisible] = useState(true);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setNow(new Date());
+      setColonVisible((v) => !v);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const pad2 = (n: number) => n.toString().padStart(2, '0');
+  const hours = pad2(now.getHours());
+  const minutes = pad2(now.getMinutes());
+  const currentDate = `${pad2(now.getDate())}.${pad2(now.getMonth() + 1)}.${now.getFullYear()}`;
   // Состояние для визуального отклика при нажатии (только уменьшение при удержании)
-  const [pressed, setPressed] = useState<'gaugeTwo' | 'gaugeOne' | 'triangle' | null>(null);
-  const [isLineModalOpen, setIsLineModalOpen] = useState(false);
+  const [pressed, setPressed] = useState<'gaugeTwo' | 'gaugeOne' | 'triangle' | 'star' | null>(null);
+  
+  const [isTds1ModalOpen, setIsTds1ModalOpen] = useState(false);
+  const [isTds2ModalOpen, setIsTds2ModalOpen] = useState(false);
+
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
     const prevent = (e: Event) => e.preventDefault();
@@ -54,7 +73,7 @@ export default function App() {
   }, []);
 
   const bindPress = (
-    key: 'gaugeTwo' | 'gaugeOne' | 'triangle',
+    key: 'gaugeTwo' | 'gaugeOne' | 'triangle' | 'star',
     action?: () => void
   ) => ({
     onPointerDown: () => {
@@ -84,6 +103,8 @@ export default function App() {
         {...bindPress('gaugeTwo', () => {
           console.log("Gauge 2 clicked");
           if (isConnected) send("gauge 2");
+          setIsTds1ModalOpen(false);
+          setIsTds2ModalOpen(true);
         })}
       >
         <div className={classes.gaugeFace} />
@@ -110,7 +131,8 @@ export default function App() {
         {...bindPress('gaugeOne', () => {
           console.log("Gauge 1 clicked");
           if (isConnected) send("gauge 1");
-          setIsLineModalOpen(true);
+          setIsTds2ModalOpen(false);
+          setIsTds1ModalOpen(true);
         })}
       >
         <div className={classes.gaugeFace} />
@@ -146,19 +168,43 @@ export default function App() {
         </p>
       </div>
 
-      <img className={classes.star} alt="Star" src={star2} />
-      <div className={classes.starCenter} />
+      <div
+        className={`${classes.starButton} ${
+          pressed === 'star' ? classes.starPressed : ''
+        }`}
+        role="button"
+        tabIndex={0}
+        {...bindPress('star', () => {
+          console.log("Star clicked");
+          if (isConnected) send("menu");
+          setIsMenuOpen(true);
+        })}
+      >
+        <img className={classes.star} alt="Star" src={star2} />
+        <div className={classes.starCenter} />
+      </div>
 
       <div className={classes.dateTime}>
-        {currentTime}
-        <br />
-        {currentDate}
+        <div>
+          {hours}
+          <span style={{ opacity: colonVisible ? 1 : 0 }}>:</span>
+          {minutes}
+        </div>
+        <div>{currentDate}</div>
       </div>
 
       <div className={classes.greenBar} />
       
-      {isLineModalOpen && (
-        <Modal_Frame onClose={() => setIsLineModalOpen(false)} />
+      {isTds1ModalOpen && (
+        <Modal_Frame_TDS_1 onClose={() => setIsTds1ModalOpen(false)} />
+      )}
+
+      {isTds2ModalOpen && (
+        <Modal_Frame_TDS_2 onClose={() => setIsTds2ModalOpen(false)} />
+      )}
+
+      {isMenuOpen && (
+        <Menu_Frame onBack={() => setIsMenuOpen(false)} />
       )}
     </div>
   );
