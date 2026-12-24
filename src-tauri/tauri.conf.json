@@ -15,8 +15,8 @@
         "title": "se-horeca-hmi",
         "width": 800,
         "height": 480,
-        "fullscreen": false,
-        "decorations": true
+        "fullscreen": true,
+        "decorations": false
       }
     ],
     "security": {
