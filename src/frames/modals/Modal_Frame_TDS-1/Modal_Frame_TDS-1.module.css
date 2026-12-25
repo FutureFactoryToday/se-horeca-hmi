@@ -1,12 +1,15 @@
 .backdrop {
-  position: absolute;
+  position: fixed;
   inset: 0;
+  width: 100vw;
+  height: 100vh;
   background-color: rgba(0, 0, 0, 0.45);
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 100;
+  z-index: 1000;
   padding: calc(16 * var(--u));
+  touch-action: none;
 }
 
 .modal {

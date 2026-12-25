@@ -72,17 +72,9 @@ export default function App() {
     };
   }, []);
 
-  const bindPress = (
-    key: 'gaugeTwo' | 'gaugeOne' | 'triangle' | 'star',
-    action?: () => void
-  ) => ({
-    onPointerDown: () => {
-      setPressed(key);
-    },
-    onPointerUp: () => {
-      setPressed(null);
-      action?.();
-    },
+  const bindPress = (key: 'gaugeTwo' | 'gaugeOne' | 'triangle' | 'star') => ({
+    onPointerDown: () => setPressed(key),
+    onPointerUp: () => setPressed(null),
     onPointerCancel: () => setPressed(null),
     onPointerLeave: () => setPressed(null),
     onContextMenu: (e: MouseEvent<HTMLDivElement>) => e.preventDefault(),
@@ -100,12 +92,13 @@ export default function App() {
         }`}
         role="button"
         tabIndex={0}
-        {...bindPress('gaugeTwo', () => {
+        {...bindPress('gaugeTwo')}
+        onClick={() => {
           console.log("Gauge 2 clicked");
           if (isConnected) send("gauge 2");
           setIsTds1ModalOpen(false);
           setIsTds2ModalOpen(true);
-        })}
+        }}
       >
         <div className={classes.gaugeFace} />
         <p className={classes.flowRateTwo}>
@@ -128,12 +121,13 @@ export default function App() {
         }`}
         role="button"
         tabIndex={0}
-        {...bindPress('gaugeOne', () => {
+        {...bindPress('gaugeOne')}
+        onClick={() => {
           console.log("Gauge 1 clicked");
           if (isConnected) send("gauge 1");
           setIsTds2ModalOpen(false);
           setIsTds1ModalOpen(true);
-        })}
+        }}
       >
         <div className={classes.gaugeFace} />
         <p className={classes.flowRateOne}>
@@ -156,10 +150,11 @@ export default function App() {
         }`}
         role="button"
         tabIndex={0}
-        {...bindPress('triangle', () => {
+        {...bindPress('triangle')}
+        onClick={() => {
           console.log("Days/Triangle clicked");
           if (isConnected) send("days reset");
-        })}
+        }}
       >
         <img className={classes.polygon} alt="Polygon" src={polygon2} />
         <p className={classes.days}>
@@ -174,11 +169,12 @@ export default function App() {
         }`}
         role="button"
         tabIndex={0}
-        {...bindPress('star', () => {
+        {...bindPress('star')}
+        onClick={() => {
           console.log("Star clicked");
           if (isConnected) send("menu");
           setIsMenuOpen(true);
-        })}
+        }}
       >
         <img className={classes.star} alt="Star" src={star2} />
         <div className={classes.starCenter} />
