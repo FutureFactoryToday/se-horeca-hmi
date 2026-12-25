@@ -1,4 +1,4 @@
-import { useState, useEffect, type MouseEvent } from 'react';
+import { useState, useEffect, useRef, type MouseEvent } from 'react';
 import classes from './App.module.css';
 import './global.css';
 import polygon2 from "./assets/Polygon 2.svg";
@@ -52,26 +52,25 @@ export default function App() {
   const hours = pad2(now.getHours());
   const minutes = pad2(now.getMinutes());
   const currentDate = `${pad2(now.getDate())}.${pad2(now.getMonth() + 1)}.${now.getFullYear()}`;
+
   // Состояние для визуального отклика при нажатии (только уменьшение при удержании)
   const [pressed, setPressed] = useState<'gaugeTwo' | 'gaugeOne' | 'triangle' | 'star' | null>(null);
-  
+
   const [isTds1ModalOpen, setIsTds1ModalOpen] = useState(false);
   const [isTds2ModalOpen, setIsTds2ModalOpen] = useState(false);
 
+  // Навигация между фреймами через реестр
   const [activeFrame, setActiveFrame] = useState<FrameName | null>(null);
-  const [history, setHistory] = useState<FrameName[]>([]);
+  const historyRef = useRef<FrameName[]>([]);
 
   const navigate = (frame: FrameName) => {
-    setHistory((h) => (activeFrame ? [...h, activeFrame] : h));
+    if (activeFrame) historyRef.current.push(activeFrame);
     setActiveFrame(frame);
   };
 
   const goBack = () => {
-    setHistory((h) => {
-      const prev = h.length > 0 ? h[h.length - 1] : null;
-      setActiveFrame(prev);
-      return h.slice(0, -1);
-    });
+    const prev = historyRef.current.pop() ?? null;
+    setActiveFrame(prev);
   };
 
   const ActiveFrame = activeFrame ? FRAMES[activeFrame] : null;
@@ -206,7 +205,7 @@ export default function App() {
       </div>
 
       <div className={classes.greenBar} />
-      
+
       {isTds1ModalOpen && (
         <Modal_Frame_TDS_1 onClose={() => setIsTds1ModalOpen(false)} />
       )}
