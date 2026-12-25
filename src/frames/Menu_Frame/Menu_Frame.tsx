@@ -1,12 +1,8 @@
 import { useEffect, useState } from 'react';
 import classes from './Menu_Frame.module.css';
+import type { FrameProps } from '../registry';
 
-export interface MenuFrameProps {
-  /** Возврат в родительский фрейм */
-  onBack?: () => void;
-}
-
-export default function Menu_Frame({ onBack }: MenuFrameProps) {
+export default function Menu_Frame({ navigate, goBack }: FrameProps) {
   const [now, setNow] = useState(() => new Date());
   const [colonVisible, setColonVisible] = useState(true);
 
@@ -25,27 +21,27 @@ export default function Menu_Frame({ onBack }: MenuFrameProps) {
 
   const handleScreenSettings = () => {
     console.log("Menu: Настройка главного экрана (stub)");
-    // TODO: открыть настройки главного экрана
+    // TODO: navigate('...')
   };
 
   const handleFilters = () => {
     console.log("Menu: Замена фильтров и наработка (stub)");
-    // TODO: открыть замену фильтров
+    // TODO: navigate('...')
   };
 
   const handleWorkParams = () => {
     console.log("Menu: Рабочие параметры (stub)");
-    // TODO: открыть рабочие параметры
+    // TODO: navigate('...')
   };
 
   const handleStats = () => {
-    console.log("Menu: Статистика (stub)");
-    // TODO: открыть статистику
+    console.log("Menu: Статистика");
+    navigate('statistics');
   };
 
   const handleEngineerMenu = () => {
     console.log("Menu: Инженерное меню (stub)");
-    // TODO: открыть инженерное меню
+    // TODO: navigate('...')
   };
 
   return (
@@ -56,7 +52,7 @@ export default function Menu_Frame({ onBack }: MenuFrameProps) {
           className={classes.backButton}
           onClick={() => {
             console.log("Menu: Back clicked");
-            onBack?.();
+            goBack();
           }}
           aria-label="Назад"
         >

@@ -1,0 +1,207 @@
+.frlScreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #fbf292;
+  overflow: hidden;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.frlCanvas {
+  position: relative;
+  width: calc(800 * var(--u));
+  height: calc(640 * var(--u));
+  flex-shrink: 0;
+}
+
+.titleBar {
+  position: absolute;
+  left: calc(183 * var(--u));
+  top: calc(34 * var(--u));
+  width: calc(438 * var(--u));
+  height: calc(58 * var(--u));
+  padding: calc(6 * var(--u)) calc(12 * var(--u));
+  border-radius: calc(6 * var(--u));
+  background-color: #c9dba3;
+  box-shadow: 0 calc(3 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.35);
+  color: #000000;
+  font-family: "Inter", "Roboto", Helvetica, Arial, sans-serif;
+  font-size: calc(24 * var(--u));
+  font-weight: 700;
+  font-style: italic;
+  text-align: center;
+  line-height: 1.1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+.tableLabel {
+  position: absolute;
+  left: calc(390 * var(--u));
+  top: calc(130 * var(--u));
+  width: calc(220 * var(--u));
+  color: #000000;
+  font-family: "Inter", "Roboto", Helvetica, Arial, sans-serif;
+  font-size: calc(18 * var(--u));
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.1;
+  pointer-events: none;
+}
+
+.tableWrap {
+  position: absolute;
+  left: calc(82 * var(--u));
+  top: calc(160 * var(--u));
+  width: calc(525 * var(--u));
+  height: calc(365 * var(--u));
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  touch-action: none;
+}
+
+.tableWrap::-webkit-scrollbar {
+  display: none;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background-color: #f7f5b5;
+}
+
+.colDate { width: calc(110 * var(--u)); }
+.colType { width: calc(175 * var(--u)); }
+.colDays { width: calc(90 * var(--u)); }
+.colLiters { width: calc(150 * var(--u)); }
+
+.cell {
+  border: calc(1 * var(--u)) solid #000000;
+  height: calc(30 * var(--u));
+  padding: 0;
+  color: #000000;
+  font-family: "Inter", "Roboto", Helvetica, Arial, sans-serif;
+  font-size: calc(19 * var(--u));
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.scrollbarTrack {
+  position: absolute;
+  left: calc(650 * var(--u));
+  top: calc(154 * var(--u));
+  width: calc(48 * var(--u));
+  height: calc(358 * var(--u));
+  background-color: #55c7cb;
+  border-radius: calc(8 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(4 * var(--u)) 0;
+  box-sizing: border-box;
+  touch-action: none;
+}
+
+.scrollArrowBtn {
+  width: 100%;
+  height: calc(34 * var(--u));
+  border: none;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  outline: none;
+  touch-action: none;
+}
+
+.scrollArrowUp {
+  width: 0;
+  height: 0;
+  border-left: calc(12 * var(--u)) solid transparent;
+  border-right: calc(12 * var(--u)) solid transparent;
+  border-bottom: calc(16 * var(--u)) solid #000000;
+}
+
+.scrollArrowDown {
+  width: 0;
+  height: 0;
+  border-left: calc(12 * var(--u)) solid transparent;
+  border-right: calc(12 * var(--u)) solid transparent;
+  border-top: calc(16 * var(--u)) solid #000000;
+}
+
+.scrollMiddle {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  margin: calc(4 * var(--u)) 0;
+  overflow: hidden;
+}
+
+.scrollThumb {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(28 * var(--u));
+  background-color: #000000;
+  border-radius: calc(4 * var(--u));
+  touch-action: none;
+}
+
+.backButton {
+  position: fixed;
+  right: calc(25 * var(--u));
+  top: calc(33 * var(--u));
+  width: calc(112 * var(--u));
+  height: calc(112 * var(--u));
+  border-radius: 50%;
+  background-color: #169c16;
+  border: calc(6 * var(--u)) solid #09b8c5;
+  box-shadow: 0 calc(3 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  outline: none;
+  touch-action: none;
+  transition: transform 0.1s ease-out, filter 0.1s ease-out;
+}
+
+.backButton:active {
+  transform: scale(0.95);
+  filter: brightness(0.92);
+}
+
+.backArrow {
+  width: 60%;
+  height: 60%;
+  pointer-events: none;
+}
+
+.dateTime {
+  color: #ff0505;
+  font-family: "Inter", "Roboto", Helvetica, Arial, sans-serif;
+  font-size: calc(36 * var(--u));
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: normal;
+  position: fixed;
+  right: calc(20 * var(--u));
+  bottom: calc(20 * var(--u));
+  text-align: center;
+  pointer-events: none;
+}

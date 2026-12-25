@@ -29,7 +29,7 @@
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   -webkit-user-drag: none;
-  cursor: none; /*Закомментировать для отладки с мышкой*/
+  /*cursor: none; /*Закомментировать для отладки с мышкой*/
 }
 
 html,

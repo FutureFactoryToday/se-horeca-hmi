@@ -7,7 +7,7 @@ import star2 from "./assets/Star 2.svg";
 import Modal_Frame_TDS_1 from './frames/modals/Modal_Frame_TDS-1/Modal_Frame_TDS-1';
 import Modal_Frame_TDS_2 from './frames/modals/Modal_Frame_TDS-2/Modal_Frame_TDS-2';
 
-import Menu_Frame from './frames/Menu_Frame/Menu_Frame';
+import { FRAMES, type FrameName } from './frames/registry';
 // Заготовка под будущий хук связи с внешним миром:
 // import { useCncServer } from './hooks/useCncServer';
 
@@ -58,7 +58,23 @@ export default function App() {
   const [isTds1ModalOpen, setIsTds1ModalOpen] = useState(false);
   const [isTds2ModalOpen, setIsTds2ModalOpen] = useState(false);
 
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeFrame, setActiveFrame] = useState<FrameName | null>(null);
+  const [history, setHistory] = useState<FrameName[]>([]);
+
+  const navigate = (frame: FrameName) => {
+    setHistory((h) => (activeFrame ? [...h, activeFrame] : h));
+    setActiveFrame(frame);
+  };
+
+  const goBack = () => {
+    setHistory((h) => {
+      const prev = h.length > 0 ? h[h.length - 1] : null;
+      setActiveFrame(prev);
+      return h.slice(0, -1);
+    });
+  };
+
+  const ActiveFrame = activeFrame ? FRAMES[activeFrame] : null;
 
   useEffect(() => {
     const prevent = (e: Event) => e.preventDefault();
@@ -173,7 +189,7 @@ export default function App() {
         onClick={() => {
           console.log("Star clicked");
           if (isConnected) send("menu");
-          setIsMenuOpen(true);
+          navigate('menu');
         }}
       >
         <img className={classes.star} alt="Star" src={star2} />
@@ -199,9 +215,7 @@ export default function App() {
         <Modal_Frame_TDS_2 onClose={() => setIsTds2ModalOpen(false)} />
       )}
 
-      {isMenuOpen && (
-        <Menu_Frame onBack={() => setIsMenuOpen(false)} />
-      )}
+      {ActiveFrame && <ActiveFrame navigate={navigate} goBack={goBack} />}
     </div>
   );
 }
