@@ -20,7 +20,8 @@ export default function Menu_Frame({ navigate, goBack, goHome }: FrameProps) {
   const currentDate = `${pad2(now.getDate())}.${pad2(now.getMonth() + 1)}.${now.getFullYear()}`;
 
   const handleScreenSettings = () => {
-    console.log("Menu: Настройка главного экрана (stub)");
+    console.log("Menu: Настройка главного экрана");
+    navigate('style_main');
   };
 
   const handleFilters = () => {
