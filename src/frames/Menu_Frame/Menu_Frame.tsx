@@ -25,7 +25,8 @@ export default function Menu_Frame({ navigate, goBack, goHome }: FrameProps) {
   };
 
   const handleFilters = () => {
-    console.log("Menu: Замена фильтров и наработка (stub)");
+    console.log("Menu: Замена фильтров и наработка");
+    navigate('change_filter');
   };
 
   const handleWorkParams = () => {

@@ -1,0 +1,245 @@
+.changeFilterScreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #fbf292;
+  overflow: hidden;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.changeFilterCanvas {
+  position: relative;
+  width: calc(800 * var(--u));
+  height: calc(640 * var(--u));
+  flex-shrink: 0;
+}
+
+.titleBar {
+  position: absolute;
+  left: calc(130 * var(--u));
+  top: calc(34 * var(--u));
+  width: calc(540 * var(--u));
+  height: calc(64 * var(--u));
+  padding: calc(6 * var(--u)) calc(12 * var(--u));
+  border-radius: calc(6 * var(--u));
+  background-color: #c9dba3;
+  box-shadow: 0 calc(3 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.35);
+  color: #000000;
+  font-family: "Inter", "Roboto", Helvetica, Arial, sans-serif;
+  font-size: calc(28 * var(--u));
+  font-weight: 700;
+  font-style: italic;
+  text-align: center;
+  line-height: 1.1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+/* Заголовки колонок */
+
+.headerRow {
+  position: absolute;
+  left: 0;
+  top: calc(160 * var(--u));
+  width: calc(800 * var(--u));
+  height: calc(80 * var(--u));
+}
+
+.headerText {
+  position: absolute;
+  top: 0;
+  color: #000000;
+  font-family: "Inter", "Roboto", Helvetica, Arial, sans-serif;
+  font-size: calc(19 * var(--u));
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.15;
+  text-align: center;
+  pointer-events: none;
+}
+
+.headerLeft {
+  left: calc(40 * var(--u));
+  width: calc(400 * var(--u));
+}
+
+.headerMid {
+  left: calc(460 * var(--u));
+  width: calc(140 * var(--u));
+  top: calc(10 * var(--u));
+}
+
+.headerRight {
+  left: calc(620 * var(--u));
+  width: calc(140 * var(--u));
+}
+
+/* Кнопки фильтров */
+
+.filterButton {
+  position: absolute;
+  left: calc(40 * var(--u));
+  width: calc(400 * var(--u));
+  height: calc(60 * var(--u));
+  padding: 0 calc(12 * var(--u));
+  border: none;
+  border-radius: calc(8 * var(--u));
+  background-color: #4ec3c7;
+  box-shadow: 0 calc(3 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.35);
+  color: #000000;
+  font-family: "Inter", "Roboto", Helvetica, Arial, sans-serif;
+  font-size: calc(25 * var(--u));
+  font-weight: 700;
+  font-style: italic;
+  text-align: center;
+  line-height: 1.1;
+  outline: none;
+  touch-action: none;
+  transition: transform 0.1s ease-out;
+  will-change: transform;
+}
+
+.filterButton:active {
+  transform: scale(0.96);
+}
+
+/* Поля Наработка / Остаток ресурса */
+
+.valueBox,
+.resourceBox {
+  position: absolute;
+  width: calc(140 * var(--u));
+  height: calc(60 * var(--u));
+  border-radius: calc(8 * var(--u));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #000000;
+  font-family: "Inter", "Roboto", Helvetica, Arial, sans-serif;
+  font-size: calc(26 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 calc(3 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  transform: translateZ(0);
+}
+
+.valueBox {
+  left: calc(460 * var(--u));
+}
+
+.resourceBox {
+  left: calc(620 * var(--u));
+}
+
+.valueGreen {
+  background-color: #52ca2c;
+}
+
+.valueYellow {
+  background-color: #fbc02d;
+}
+
+.valueRed {
+  background-color: #f90808;
+}
+
+/* Позиции строк */
+
+.rowOne {
+  top: calc(248 * var(--u));
+}
+
+.rowTwo {
+  top: calc(324 * var(--u));
+}
+
+.rowThree {
+  top: calc(400 * var(--u));
+}
+
+.rowFour {
+  top: calc(476 * var(--u));
+}
+
+/* Стандартные кнопки/часы */
+
+.homeButton {
+  position: fixed;
+  left: calc(25 * var(--u));
+  top: calc(33 * var(--u));
+  width: calc(112 * var(--u));
+  height: calc(112 * var(--u));
+  border-radius: 50%;
+  background-color: #169c16;
+  border: calc(6 * var(--u)) solid #09b8c5;
+  box-shadow: 0 calc(3 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  outline: none;
+  touch-action: none;
+  transition: transform 0.1s ease-out, filter 0.1s ease-out;
+}
+
+.homeButton:active {
+  transform: scale(0.95);
+  filter: brightness(0.92);
+}
+
+.homeArrow {
+  width: 60%;
+  height: 60%;
+  pointer-events: none;
+}
+
+.backButton {
+  position: fixed;
+  right: calc(25 * var(--u));
+  top: calc(33 * var(--u));
+  width: calc(112 * var(--u));
+  height: calc(112 * var(--u));
+  border-radius: 50%;
+  background-color: #169c16;
+  border: calc(6 * var(--u)) solid #09b8c5;
+  box-shadow: 0 calc(3 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  outline: none;
+  touch-action: none;
+  transition: transform 0.1s ease-out, filter 0.1s ease-out;
+}
+
+.backButton:active {
+  transform: scale(0.95);
+  filter: brightness(0.92);
+}
+
+.backArrow {
+  width: 60%;
+  height: 60%;
+  pointer-events: none;
+}
+
+.dateTime {
+  color: #ff0505;
+  font-family: "Inter", "Roboto", Helvetica, Arial, sans-serif;
+  font-size: calc(36 * var(--u));
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: normal;
+  position: fixed;
+  right: calc(20 * var(--u));
+  bottom: calc(20 * var(--u));
+  text-align: center;
+  pointer-events: none;
+}
