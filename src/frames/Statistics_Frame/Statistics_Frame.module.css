@@ -73,6 +73,36 @@
 .menuButtonThree { top: calc(356 * var(--u)); }
 .menuButtonFour { top: calc(442 * var(--u)); }
 
+.homeButton {
+  position: fixed;
+  left: calc(25 * var(--u));
+  top: calc(33 * var(--u));
+  width: calc(112 * var(--u));
+  height: calc(112 * var(--u));
+  border-radius: 50%;
+  background-color: #169c16;
+  border: calc(6 * var(--u)) solid #09b8c5;
+  box-shadow: 0 calc(3 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  outline: none;
+  touch-action: none;
+  transition: transform 0.1s ease-out, filter 0.1s ease-out;
+}
+
+.homeButton:active {
+  transform: scale(0.95);
+  filter: brightness(0.92);
+}
+
+.homeArrow {
+  width: 60%;
+  height: 60%;
+  pointer-events: none;
+}
+
 .backButton {
   position: fixed;
   right: calc(25 * var(--u));

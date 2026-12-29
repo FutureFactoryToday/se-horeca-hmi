@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import classes from './Statistics_Frame.module.css';
 import type { FrameProps } from '../registry';
 
-export default function Statistics_Frame({ navigate, goBack }: FrameProps) {
+export default function Statistics_Frame({ navigate, goBack, goHome }: FrameProps) {
   const [now, setNow] = useState(() => new Date());
   const [colonVisible, setColonVisible] = useState(true);
 
@@ -22,6 +22,26 @@ export default function Statistics_Frame({ navigate, goBack }: FrameProps) {
   return (
     <div className={classes.statisticsScreen}>
       <div className={classes.statisticsCanvas}>
+        <button
+          type="button"
+          className={classes.homeButton}
+          onClick={() => {
+            console.log("Statistics: Home clicked");
+            goHome();
+          }}
+          aria-label="Домой"
+        >
+          <svg className={classes.homeArrow} viewBox="0 0 100 100" fill="none">
+            <path
+              d="M82 50H18M18 50L46 22M18 50L46 78"
+              stroke="#000000"
+              strokeWidth="12"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+
         <button
           type="button"
           className={classes.backButton}

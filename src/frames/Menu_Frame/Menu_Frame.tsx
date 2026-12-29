@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import classes from './Menu_Frame.module.css';
 import type { FrameProps } from '../registry';
 
-export default function Menu_Frame({ navigate, goBack }: FrameProps) {
+export default function Menu_Frame({ navigate, goBack, goHome }: FrameProps) {
   const [now, setNow] = useState(() => new Date());
   const [colonVisible, setColonVisible] = useState(true);
 
@@ -21,17 +21,14 @@ export default function Menu_Frame({ navigate, goBack }: FrameProps) {
 
   const handleScreenSettings = () => {
     console.log("Menu: Настройка главного экрана (stub)");
-    // TODO: navigate('...')
   };
 
   const handleFilters = () => {
     console.log("Menu: Замена фильтров и наработка (stub)");
-    // TODO: navigate('...')
   };
 
   const handleWorkParams = () => {
     console.log("Menu: Рабочие параметры (stub)");
-    // TODO: navigate('...')
   };
 
   const handleStats = () => {
@@ -41,12 +38,31 @@ export default function Menu_Frame({ navigate, goBack }: FrameProps) {
 
   const handleEngineerMenu = () => {
     console.log("Menu: Инженерное меню (stub)");
-    // TODO: navigate('...')
   };
 
   return (
     <div className={classes.menuScreen}>
       <div className={classes.menuCanvas}>
+        <button
+          type="button"
+          className={classes.homeButton}
+          onClick={() => {
+            console.log("Menu: Home clicked");
+            goHome();
+          }}
+          aria-label="Домой"
+        >
+          <svg className={classes.homeArrow} viewBox="0 0 100 100" fill="none">
+            <path
+              d="M82 50H18M18 50L46 22M18 50L46 78"
+              stroke="#000000"
+              strokeWidth="12"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+
         <button
           type="button"
           className={classes.backButton}
@@ -56,11 +72,7 @@ export default function Menu_Frame({ navigate, goBack }: FrameProps) {
           }}
           aria-label="Назад"
         >
-          <svg
-            className={classes.backArrow}
-            viewBox="0 0 100 100"
-            fill="none"
-          >
+          <svg className={classes.backArrow} viewBox="0 0 100 100" fill="none">
             <path
               d="M50 82V18M50 18L22 46M50 18L78 46"
               stroke="#000000"

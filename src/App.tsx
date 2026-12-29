@@ -8,21 +8,16 @@ import Modal_Frame_TDS_1 from './frames/modals/Modal_Frame_TDS-1/Modal_Frame_TDS
 import Modal_Frame_TDS_2 from './frames/modals/Modal_Frame_TDS-2/Modal_Frame_TDS-2';
 
 import { FRAMES, type FrameName } from './frames/registry';
-// Заготовка под будущий хук связи с внешним миром:
-// import { useCncServer } from './hooks/useCncServer';
 
 export default function App() {
-  // TODO: заменить на useCncServer("ws://localhost:8080/ws")
   const [isConnected] = useState(false);
   const [isDeviceConnected] = useState(false);
   const [lastMessage] = useState("");
 
   const send = (command: string) => {
     console.log("Send command:", command);
-    // TODO: отправка через WebSocket / ncserv
   };
 
-  // Заготовки под реальные данные с датчиков / сервера
   const [gaugeOneData] = useState({
     flow: "1,3",
     ppm: 117,
@@ -53,13 +48,11 @@ export default function App() {
   const minutes = pad2(now.getMinutes());
   const currentDate = `${pad2(now.getDate())}.${pad2(now.getMonth() + 1)}.${now.getFullYear()}`;
 
-  // Состояние для визуального отклика при нажатии (только уменьшение при удержании)
   const [pressed, setPressed] = useState<'gaugeTwo' | 'gaugeOne' | 'triangle' | 'star' | null>(null);
 
   const [isTds1ModalOpen, setIsTds1ModalOpen] = useState(false);
   const [isTds2ModalOpen, setIsTds2ModalOpen] = useState(false);
 
-  // Навигация между фреймами через реестр
   const [activeFrame, setActiveFrame] = useState<FrameName | null>(null);
   const historyRef = useRef<FrameName[]>([]);
 
@@ -71,6 +64,13 @@ export default function App() {
   const goBack = () => {
     const prev = historyRef.current.pop() ?? null;
     setActiveFrame(prev);
+  };
+
+  const goHome = () => {
+    historyRef.current = [];
+    setActiveFrame(null);
+    setIsTds1ModalOpen(false);
+    setIsTds2ModalOpen(false);
   };
 
   const ActiveFrame = activeFrame ? FRAMES[activeFrame] : null;
@@ -214,7 +214,9 @@ export default function App() {
         <Modal_Frame_TDS_2 onClose={() => setIsTds2ModalOpen(false)} />
       )}
 
-      {ActiveFrame && <ActiveFrame navigate={navigate} goBack={goBack} />}
+      {ActiveFrame && (
+        <ActiveFrame navigate={navigate} goBack={goBack} goHome={goHome} />
+      )}
     </div>
   );
 }

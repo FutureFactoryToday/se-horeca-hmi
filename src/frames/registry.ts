@@ -8,6 +8,7 @@ export type FrameName = 'menu' | 'statistics' | 'frl';
 export interface FrameProps {
   navigate: (frame: FrameName) => void;
   goBack: () => void;
+  goHome: () => void;
 }
 
 export const FRAMES: Record<FrameName, ComponentType<FrameProps>> = {

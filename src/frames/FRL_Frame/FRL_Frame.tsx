@@ -30,7 +30,7 @@ const ROWS: FilterRow[] = [
   { date: "01.07.2031", type: "Насос ВД", days: "2190 д", liters: "---- л" },
 ];
 
-export default function FRL_Frame({ goBack }: FrameProps) {
+export default function FRL_Frame({ goBack, goHome }: FrameProps) {
   const [now, setNow] = useState(() => new Date());
   const [colonVisible, setColonVisible] = useState(true);
   const [scrollTop, setScrollTop] = useState(0);
@@ -106,6 +106,26 @@ export default function FRL_Frame({ goBack }: FrameProps) {
   return (
     <div className={classes.frlScreen}>
       <div className={classes.frlCanvas}>
+        <button
+          type="button"
+          className={classes.homeButton}
+          onClick={() => {
+            console.log("FRL: Home clicked");
+            goHome();
+          }}
+          aria-label="Домой"
+        >
+          <svg className={classes.homeArrow} viewBox="0 0 100 100" fill="none">
+            <path
+              d="M82 50H18M18 50L46 22M18 50L46 78"
+              stroke="#000000"
+              strokeWidth="12"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+
         <button
           type="button"
           className={classes.backButton}
