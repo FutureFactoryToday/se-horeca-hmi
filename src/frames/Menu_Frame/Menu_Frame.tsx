@@ -30,7 +30,8 @@ export default function Menu_Frame({ navigate, goBack, goHome }: FrameProps) {
   };
 
   const handleWorkParams = () => {
-    console.log("Menu: Рабочие параметры (stub)");
+    console.log("Menu: Рабочие параметры");
+    navigate('main_alg');
   };
 
   const handleStats = () => {

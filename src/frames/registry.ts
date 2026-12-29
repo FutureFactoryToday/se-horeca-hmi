@@ -4,8 +4,16 @@ import Statistics_Frame from './Statistics_Frame/Statistics_Frame';
 import FRL_Frame from './FRL_Frame/FRL_Frame';
 import Style_Main_Frame from './Style_Main_Frame/Style_Main_Frame';
 import Change_Filter_Frame from './Change_Filter_Frame/Change_Filter_Frame';
+import Main_Alg_Frame from './Main_Alg_Frame/Main_Alg_Frame';
 
-export type FrameName = 'menu' | 'statistics' | 'frl' | 'style_main' | 'change_filter';
+export type FrameName =
+  | 'menu'
+  | 'statistics'
+  | 'frl'
+  | 'style_main'
+  | 'change_filter'
+  | 'main_alg';
+
 export type MainScreenStyle = 'modern' | 'light' | 'screen3';
 
 export interface FrameProps {
@@ -22,4 +30,5 @@ export const FRAMES: Record<FrameName, ComponentType<FrameProps>> = {
   frl: FRL_Frame,
   style_main: Style_Main_Frame,
   change_filter: Change_Filter_Frame,
+  main_alg: Main_Alg_Frame,
 };

@@ -1,0 +1,558 @@
+.mainAlgScreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #fbf292;
+  overflow: hidden;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mainAlgCanvas {
+  position: relative;
+  width: calc(800 * var(--u));
+  height: calc(640 * var(--u));
+  flex-shrink: 0;
+}
+
+.titleBar {
+  position: absolute;
+  left: calc(120 * var(--u));
+  top: calc(28 * var(--u));
+  width: calc(560 * var(--u));
+  height: calc(66 * var(--u));
+  padding: calc(6 * var(--u)) calc(12 * var(--u));
+  border-radius: calc(6 * var(--u));
+  background-color: #c9dba3;
+  box-shadow: 0 calc(3 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.35);
+  color: #000000;
+  font-family: "Inter", "Roboto", Helvetica, Arial, sans-serif;
+  font-size: calc(30 * var(--u));
+  font-weight: 700;
+  font-style: italic;
+  text-align: center;
+  line-height: 1.1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Трубы: единая толщина 3u */
+
+.pipeH,
+.pipeV {
+  position: absolute;
+  background-color: #000000;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.pipeH {
+  height: calc(3 * var(--u));
+}
+
+.pipeV {
+  width: calc(3 * var(--u));
+}
+
+.pipeInputToDiamond {
+  left: calc(93.5 * var(--u));
+  top: calc(310 * var(--u));
+  height: calc(50 * var(--u));
+}
+
+.pipeDiamondTop {
+  left: calc(93.5 * var(--u));
+  top: calc(190 * var(--u));
+  height: calc(30 * var(--u));
+}
+
+.pipeDiamondToPump {
+  left: calc(95 * var(--u));
+  top: calc(188.5 * var(--u));
+  width: calc(123 * var(--u));
+}
+
+.pipePumpToBlock {
+  left: calc(302 * var(--u));
+  top: calc(188.5 * var(--u));
+  width: calc(78 * var(--u));
+}
+
+.pipeBlockToValve {
+  left: calc(448.5 * var(--u));
+  top: calc(234 * var(--u));
+  height: calc(24 * var(--u));
+}
+
+.pipeValveToConcentrate {
+  left: calc(448.5 * var(--u));
+  top: calc(302 * var(--u));
+  height: calc(58 * var(--u));
+}
+
+.pipeBlockToBranches {
+  left: calc(520 * var(--u));
+  top: calc(188.5 * var(--u));
+  width: calc(190 * var(--u));
+}
+
+.pipeBranch1Top {
+  left: calc(588.5 * var(--u));
+  top: calc(190 * var(--u));
+  height: calc(58 * var(--u));
+}
+
+.pipeBranch1Bottom {
+  left: calc(588.5 * var(--u));
+  top: calc(292 * var(--u));
+  height: calc(68 * var(--u));
+}
+
+.pipeBranch2Top {
+  left: calc(708.5 * var(--u));
+  top: calc(190 * var(--u));
+  height: calc(58 * var(--u));
+}
+
+.pipeBranch2Bottom {
+  left: calc(708.5 * var(--u));
+  top: calc(292 * var(--u));
+  height: calc(68 * var(--u));
+}
+
+/* Стрелки-«галки» */
+
+.arrowRight,
+.arrowUp,
+.arrowDown {
+  position: absolute;
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+  border-top: calc(4 * var(--u)) solid #000000;
+  border-right: calc(4 * var(--u)) solid #000000;
+  box-sizing: border-box;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.arrowRight {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.arrowDown {
+  transform: translate(-50%, -50%) rotate(135deg);
+}
+
+.arrowUp {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.arrowInput {
+  left: calc(95 * var(--u));
+  top: calc(332 * var(--u));
+}
+
+.arrowToPump {
+  left: calc(205 * var(--u));
+  top: calc(190 * var(--u));
+}
+
+.arrowToBlock {
+  left: calc(366 * var(--u));
+  top: calc(190 * var(--u));
+}
+
+.arrowConcentrate {
+  left: calc(450 * var(--u));
+  top: calc(340 * var(--u));
+}
+
+.arrowLine1 {
+  left: calc(590 * var(--u));
+  top: calc(340 * var(--u));
+}
+
+.arrowLine2 {
+  left: calc(710 * var(--u));
+  top: calc(340 * var(--u));
+}
+
+/* ДД */
+
+.pressureBox {
+  position: absolute;
+  width: calc(112 * var(--u));
+  height: calc(38 * var(--u));
+  border: calc(1.5 * var(--u)) solid #000000;
+  background-color: #fbf292;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #000000;
+  font-family: "Inter", "Roboto", Helvetica, Arial, sans-serif;
+  font-size: calc(18 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+  z-index: 4;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.pressureBox1 {
+  left: calc(15 * var(--u));
+  top: calc(118 * var(--u));
+}
+
+.pressureBox2 {
+  left: calc(340 * var(--u));
+  top: calc(118 * var(--u));
+}
+
+/* Пиктограммы */
+
+.diamondButton {
+  position: absolute;
+  left: calc(63 * var(--u));
+  top: calc(233 * var(--u));
+  width: calc(64 * var(--u));
+  height: calc(64 * var(--u));
+  padding: 0;
+  border: calc(2 * var(--u)) solid #000000;
+  background-color: #d9d9c0;
+  transform: rotate(45deg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  outline: none;
+  touch-action: none;
+  z-index: 4;
+  transition: transform 0.1s ease-out;
+  will-change: transform;
+  box-sizing: border-box;
+}
+
+.diamondButton:active {
+  transform: rotate(45deg) scale(0.95);
+}
+
+.diamondLine {
+  width: calc(58 * var(--u));
+  height: calc(3 * var(--u));
+  background-color: #000000;
+  transform: rotate(-45deg);
+  pointer-events: none;
+}
+
+.pumpButton {
+  position: absolute;
+  left: calc(218 * var(--u));
+  top: calc(148 * var(--u));
+  width: calc(84 * var(--u));
+  height: calc(84 * var(--u));
+  padding: 0;
+  border: calc(2 * var(--u)) solid #000000;
+  border-radius: 50%;
+  background-color: #e0e0c8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  outline: none;
+  touch-action: none;
+  z-index: 4;
+  transition: transform 0.1s ease-out;
+  will-change: transform;
+  box-sizing: border-box;
+}
+
+.pumpButton:active {
+  transform: scale(0.95);
+}
+
+.pumpTriangle {
+  width: 0;
+  height: 0;
+  border-top: calc(14 * var(--u)) solid transparent;
+  border-bottom: calc(14 * var(--u)) solid transparent;
+  border-left: calc(24 * var(--u)) solid #30b022;
+  pointer-events: none;
+}
+
+.pumpTriangleOff {
+  border-left-color: #808080;
+}
+
+.blueBlockButton {
+  position: absolute;
+  left: calc(380 * var(--u));
+  top: calc(146 * var(--u));
+  width: calc(140 * var(--u));
+  height: calc(88 * var(--u));
+  padding: 0;
+  border: calc(2 * var(--u)) solid #000000;
+  background-color: #2f5fd0;
+  outline: none;
+  touch-action: none;
+  z-index: 4;
+  transition: transform 0.1s ease-out;
+  will-change: transform;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.blueBlockButton::after {
+  content: "";
+  position: absolute;
+  left: calc(-18 * var(--u));
+  top: calc(42.5 * var(--u));
+  width: calc(176 * var(--u));
+  height: calc(3 * var(--u));
+  background-color: #000000;
+  transform: rotate(32.2deg);
+  pointer-events: none;
+}
+
+.blueBlockButton:active {
+  transform: scale(0.95);
+}
+
+/* Клапаны */
+
+.valveWrap {
+  position: absolute;
+  width: calc(44 * var(--u));
+  height: calc(44 * var(--u));
+  z-index: 5;
+  pointer-events: none;
+}
+
+.valveIcon {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.valveConcentrate {
+  left: calc(428 * var(--u));
+  top: calc(258 * var(--u));
+}
+
+.valveLine1 {
+  left: calc(568 * var(--u));
+  top: calc(248 * var(--u));
+}
+
+.valveLine2 {
+  left: calc(688 * var(--u));
+  top: calc(248 * var(--u));
+}
+
+/* ЭМК2 */
+
+.emkSquare {
+  position: absolute;
+  left: calc(396 * var(--u));
+  top: calc(270 * var(--u));
+  width: calc(26 * var(--u));
+  height: calc(20 * var(--u));
+  background-color: #30b022;
+  border: calc(1.5 * var(--u)) solid #000000;
+  box-sizing: border-box;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.emkSquareOff {
+  background-color: #808080;
+}
+
+/* Проценты */
+
+.percentBox {
+  position: absolute;
+  width: calc(70 * var(--u));
+  height: calc(40 * var(--u));
+  background-color: #52ca2c;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #000000;
+  font-family: "Inter", "Roboto", Helvetica, Arial, sans-serif;
+  font-size: calc(18 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.percentBox1 {
+  left: calc(492 * var(--u));
+  top: calc(250 * var(--u));
+}
+
+.percentBox2 {
+  left: calc(612 * var(--u));
+  top: calc(250 * var(--u));
+}
+
+/* Таблицы данных */
+
+.dataBox {
+  position: absolute;
+  border: calc(1.5 * var(--u)) solid #000000;
+  background-color: #fbf292;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.dataRow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: calc(1 * var(--u)) solid #000000;
+  color: #000000;
+  font-family: "Inter", "Roboto", Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.dataRow:last-child {
+  border-bottom: none;
+}
+
+.rowHeader {
+  font-style: italic;
+}
+
+.inputBox {
+  left: calc(20 * var(--u));
+  top: calc(360 * var(--u));
+  width: calc(150 * var(--u));
+}
+
+.inputRow {
+  height: calc(34 * var(--u));
+  font-size: calc(17 * var(--u));
+}
+
+.concentrateBox {
+  left: calc(375 * var(--u));
+  top: calc(360 * var(--u));
+  width: calc(150 * var(--u));
+}
+
+.concentrateRow {
+  height: calc(40 * var(--u));
+  font-size: calc(17 * var(--u));
+}
+
+.lineBox {
+  top: calc(360 * var(--u));
+  width: calc(120 * var(--u));
+}
+
+.lineBox1 {
+  left: calc(525 * var(--u));
+}
+
+.lineBox2 {
+  left: calc(655 * var(--u));
+}
+
+.lineRow {
+  height: calc(36 * var(--u));
+  font-size: calc(15 * var(--u));
+}
+
+.lineSetRow {
+  background-color: #e6b85c;
+}
+
+/* Стандартные кнопки/часы */
+
+.homeButton {
+  position: fixed;
+  left: calc(25 * var(--u));
+  top: calc(33 * var(--u));
+  width: calc(112 * var(--u));
+  height: calc(112 * var(--u));
+  border-radius: 50%;
+  background-color: #169c16;
+  border: calc(6 * var(--u)) solid #09b8c5;
+  box-shadow: 0 calc(3 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  outline: none;
+  touch-action: none;
+  z-index: 20;
+  transition: transform 0.1s ease-out, filter 0.1s ease-out;
+}
+
+.homeButton:active {
+  transform: scale(0.95);
+  filter: brightness(0.92);
+}
+
+.homeArrow {
+  width: 60%;
+  height: 60%;
+  pointer-events: none;
+}
+
+.backButton {
+  position: fixed;
+  right: calc(25 * var(--u));
+  top: calc(33 * var(--u));
+  width: calc(112 * var(--u));
+  height: calc(112 * var(--u));
+  border-radius: 50%;
+  background-color: #169c16;
+  border: calc(6 * var(--u)) solid #09b8c5;
+  box-shadow: 0 calc(3 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.35);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  outline: none;
+  touch-action: none;
+  z-index: 20;
+  transition: transform 0.1s ease-out, filter 0.1s ease-out;
+}
+
+.backButton:active {
+  transform: scale(0.95);
+  filter: brightness(0.92);
+}
+
+.backArrow {
+  width: 60%;
+  height: 60%;
+  pointer-events: none;
+}
+
+.dateTime {
+  color: #ff0505;
+  font-family: "Inter", "Roboto", Helvetica, Arial, sans-serif;
+  font-size: calc(36 * var(--u));
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: normal;
+  position: fixed;
+  right: calc(20 * var(--u));
+  bottom: calc(20 * var(--u));
+  text-align: center;
+  pointer-events: none;
+  z-index: 10;
+}
