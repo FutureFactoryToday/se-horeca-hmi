@@ -17,7 +17,6 @@ pub fn spawn_serial_reader(mut port: Box<dyn SerialPort>, app_handle: AppHandle)
                 Ok(n) if n > 0 => {
                     line_buf.extend_from_slice(&buf[..n]);
 
-                    // Ищем перевод строки: протокол — одна JSON-строка на сообщение.
                     while let Some(pos) = line_buf.iter().position(|&b| b == b'\n') {
                         let line: Vec<u8> = line_buf.drain(..=pos).collect();
                         let trimmed = line.strip_suffix(b"\n").unwrap_or(&line);

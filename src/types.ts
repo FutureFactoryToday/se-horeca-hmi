@@ -44,6 +44,8 @@ export interface MainAlgData {
   concentrate: MainAlgConcentrate;
   line1: MainAlgLine;
   line2: MainAlgLine;
+  pump_status: boolean | null;
+  emk_status: boolean | null;
 }
 
 export interface ParameterValues {
@@ -57,4 +59,15 @@ export interface ParameterValues {
   main_alg: MainAlgData;
   serial_port: string | null;
   serial_baud: number | null;
+}
+
+export interface HistoryRow {
+  date: string;
+  filter_type: string;
+  days: string;
+  liters: string;
+}
+
+export interface HistoryCurrent {
+  filter_replacement_log: HistoryRow[];
 }

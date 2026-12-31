@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 
 /// Бриф: данные одного датчика.
-/// Тема: «Перечисления и Option» — Option<T> как способ выразить «значение отсутствует».
+/// Тема: «Перечисления и Option» — Option<T> выражает отсутствие значения.
 #[derive(Serialize, Deserialize, Clone, Debug)]
 pub struct GaugeData {
     pub flow: Option<f64>,
@@ -10,7 +10,7 @@ pub struct GaugeData {
 }
 
 /// Бриф: параметры одного фильтра.
-/// Тема: «Option<T>» — все числовые поля опциональны, чтобы отсутствие поля в JSON не ломало парсинг.
+/// Тема: «Option<T>».
 #[derive(Serialize, Deserialize, Clone, Debug)]
 pub struct FilterData {
     pub work: Option<u32>,
@@ -59,6 +59,7 @@ pub struct MainAlgLine {
 
 /// Бриф: полная схема «Рабочие параметры».
 /// Тема: «Структуры».
+/// Тема: «Option<bool>» — статусы насоса и ЭМК: Some(true)=вкл/открыт, Some(false)=выкл/закрыт.
 #[derive(Serialize, Deserialize, Clone, Debug)]
 pub struct MainAlgData {
     pub dd1: Option<f64>,
@@ -67,9 +68,11 @@ pub struct MainAlgData {
     pub concentrate: MainAlgConcentrate,
     pub line1: MainAlgLine,
     pub line2: MainAlgLine,
+    pub pump_status: Option<bool>,
+    pub emk_status: Option<bool>,
 }
 
-/// Бриф: снимок всех параметров (default и current одного типа).
+/// Бриф: снимок всех параметров (default и current).
 /// Тема: «Структуры».
 #[derive(Serialize, Deserialize, Clone, Debug)]
 pub struct ParameterValues {
@@ -92,4 +95,28 @@ pub struct Parameters {
     #[serde(rename = "default")]
     pub default_values: ParameterValues,
     pub current: ParameterValues,
+}
+
+/// Бриф: одна строка журнала замены фильтров.
+/// Тема: «Структуры».
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub struct HistoryRow {
+    pub date: String,
+    pub filter_type: String,
+    pub days: String,
+    pub liters: String,
+}
+
+/// Бриф: current-секция history.json.
+/// Тема: «Вектор» — Vec<T> как динамический массив.
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub struct HistoryCurrent {
+    pub filter_replacement_log: Vec<HistoryRow>,
+}
+
+/// Бриф: корневая структура history.json (без default).
+/// Тема: «Структуры».
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub struct History {
+    pub current: HistoryCurrent,
 }

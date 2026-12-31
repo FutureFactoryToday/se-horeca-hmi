@@ -1,13 +1,12 @@
 use std::io::Write;
 
-use tauri::State;
+use tauri::{AppHandle, Emitter, State};
 
-use crate::models::{ParameterValues, Parameters};
+use crate::models::{HistoryCurrent, ParameterValues, Parameters};
 use crate::state::AppState;
 
-/// Бриф: Tauri-команда, возвращает все параметры (default + current).
-/// Тема: «Обработка ошибок» — Result<T, String> для сериализуемой ошибки.
-/// Тема: «Параллелизм» — блокировка Mutex через lock().
+/// Бриф: возвращает все параметры (default + current).
+/// Тема: «Обработка ошибок» — Result<T, String>.
 #[tauri::command]
 pub fn get_parameters(state: State<AppState>) -> Result<Parameters, String> {
     let store = state
@@ -17,8 +16,8 @@ pub fn get_parameters(state: State<AppState>) -> Result<Parameters, String> {
     Ok(store.snapshot())
 }
 
-/// Бриф: Tauri-команда, возвращает только current-значения.
-/// Тема: «Заимствование» — clone() чтобы вернуть владеемое значение.
+/// Бриф: возвращает только current-значения.
+/// Тема: «Заимствование» — clone() для владеемой копии.
 #[tauri::command]
 pub fn get_current_values(state: State<AppState>) -> Result<ParameterValues, String> {
     let store = state
@@ -28,8 +27,8 @@ pub fn get_current_values(state: State<AppState>) -> Result<ParameterValues, Str
     Ok(store.current().clone())
 }
 
-/// Бриф: Tauri-команда, сбрасывает current к default и сохраняет файл.
-/// Тема: «Изменяемые ссылки» — &mut self в методе store.
+/// Бриф: сбрасывает current к default и сохраняет файл.
+/// Тема: «Изменяемые ссылки» — &mut self.
 #[tauri::command]
 pub fn reset_to_defaults(state: State<AppState>) -> Result<ParameterValues, String> {
     let mut store = state
@@ -40,9 +39,8 @@ pub fn reset_to_defaults(state: State<AppState>) -> Result<ParameterValues, Stri
     Ok(current)
 }
 
-/// Бриф: Tauri-команда, отправляет сырые байты в serial-порт.
-/// Тема: «Ввод/вывод» — write_all/flush для записи байтов.
-/// Тема: «Обработка ошибок» — Result<(), String>.
+/// Бриф: отправляет сырые байты в serial-порт.
+/// Тема: «Ввод/вывод» — write_all/flush.
 #[tauri::command]
 pub fn serial_send(state: State<AppState>, data: Vec<u8>) -> Result<(), String> {
     let mut guard = state
@@ -60,4 +58,34 @@ pub fn serial_send(state: State<AppState>, data: Vec<u8>) -> Result<(), String> 
         }
         None => Err("serial port not open".to_string()),
     }
+}
+
+/// Бриф: заменяет current-значения и сохраняет.
+/// Тема: «События» — Emitter::emit для уведомления фронта.
+#[tauri::command]
+pub fn set_current_values(
+    app: AppHandle,
+    state: State<AppState>,
+    values: ParameterValues,
+) -> Result<ParameterValues, String> {
+    let mut store = state
+        .parameters
+        .lock()
+        .map_err(|e| format!("lock: {e}"))?;
+    store.update_current(values)?;
+    let current = store.current().clone();
+    drop(store);
+    let _ = app.emit("parameters-changed", &current);
+    Ok(current)
+}
+
+/// Бриф: возвращает current-секцию журнала замены фильтров.
+/// Тема: «Заимствование» — clone().
+#[tauri::command]
+pub fn get_history(state: State<AppState>) -> Result<HistoryCurrent, String> {
+    let store = state
+        .history
+        .lock()
+        .map_err(|e| format!("lock: {e}"))?;
+    Ok(store.current().clone())
 }

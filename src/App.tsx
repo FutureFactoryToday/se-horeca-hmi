@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef, type MouseEvent } from 'react';
 import { invoke } from '@tauri-apps/api/core';
-import { listen } from '@tauri-apps/api/event';
 import classes from './App.module.css';
 import './global.css';
 import polygon2 from './assets/Polygon 2.svg';
@@ -9,7 +8,7 @@ import star2 from './assets/Star 2.svg';
 import Modal_Frame_TDS_1 from './frames/modals/Modal_Frame_TDS-1/Modal_Frame_TDS-1';
 import Modal_Frame_TDS_2 from './frames/modals/Modal_Frame_TDS-2/Modal_Frame_TDS-2';
 import { FRAMES, type FrameName, type MainScreenStyle } from './frames/registry';
-import type { ParameterValues } from './types';
+import { useParameters } from './hooks/useParameters';
 
 const flowText = (v: number | null | undefined): string => {
   if (v === null || v === undefined) return 'Err';
@@ -22,9 +21,8 @@ const intText = (v: number | null | undefined): string => {
 };
 
 export default function App() {
+  const { params } = useParameters();
   const [isConnected] = useState(false);
-  const [isDeviceConnected] = useState(false);
-  const [lastMessage] = useState('');
 
   const send = (command: string) => {
     const data = Array.from(new TextEncoder().encode(command));
@@ -32,26 +30,6 @@ export default function App() {
       console.error('serial_send failed:', e);
     });
   };
-
-  const [params, setParams] = useState<ParameterValues | null>(null);
-
-  useEffect(() => {
-    invoke<ParameterValues>('get_current_values')
-      .then(setParams)
-      .catch((e) => console.error('get_current_values:', e));
-  }, []);
-
-  useEffect(() => {
-    let unlisten: (() => void) | null = null;
-    listen<ParameterValues>('parameters-changed', (event) => {
-      setParams(event.payload);
-    }).then((f) => {
-      unlisten = f;
-    });
-    return () => {
-      if (unlisten) unlisten();
-    };
-  }, []);
 
   const [now, setNow] = useState(() => new Date());
   const [colonVisible, setColonVisible] = useState(true);
@@ -136,7 +114,6 @@ export default function App() {
         <>
           <div className={classes.blueCircle} />
 
-          {/* Датчик 2 */}
           <div
             className={`${classes.gauge} ${classes.gaugeTwo} ${
               pressed === 'gaugeTwo' ? classes.gaugePressed : ''
@@ -165,7 +142,6 @@ export default function App() {
             <div className={classes.gaugeNumberTwo}>{intText(params?.gauge_two.number)}</div>
           </div>
 
-          {/* Датчик 1 */}
           <div
             className={`${classes.gauge} ${classes.gaugeOne} ${
               pressed === 'gaugeOne' ? classes.gaugePressed : ''
@@ -194,7 +170,6 @@ export default function App() {
             <div className={classes.gaugeNumberOne}>{intText(params?.gauge_one.number)}</div>
           </div>
 
-          {/* Треугольник 97 ДНЕЙ */}
           <div
             className={`${classes.triangleButton} ${
               pressed === 'triangle' ? classes.trianglePressed : ''

@@ -82,6 +82,8 @@ impl ParametersStore {
                     daily: Some(383),
                     valve_percent: Some(22),
                 },
+                pump_status: Some(true),
+                emk_status: Some(true),
             },
             serial_port: Some(default_serial_port()),
             serial_baud: Some(115_200),
@@ -116,7 +118,7 @@ impl ParametersStore {
         Ok(())
     }
 
-    /// Бриф: заменяет current-значения новыми данными (например, из serial) и сохраняет.
+    /// Бриф: заменяет current-значения новыми данными и сохраняет.
     /// Тема: «Владение» — принимает владеемое значение ParameterValues.
     pub fn update_current(&mut self, values: ParameterValues) -> Result<(), String> {
         self.data.current = values;
