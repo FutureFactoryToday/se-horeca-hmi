@@ -72,6 +72,15 @@ pub struct MainAlgData {
     pub emk_status: Option<bool>,
 }
 
+/// Бриф: общая статистика (время работы, объём воды, версия ПО).
+/// Тема: «Option<T>» — поля опциональны для устойчивости к отсутствию в JSON.
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub struct GeneralStats {
+    pub total_work_hours: Option<u32>,
+    pub total_water_liters: Option<u32>,
+    pub software_version: Option<String>,
+}
+
 /// Бриф: снимок всех параметров (default и current).
 /// Тема: «Структуры».
 #[derive(Serialize, Deserialize, Clone, Debug)]
@@ -84,6 +93,7 @@ pub struct ParameterValues {
     pub sleep_enabled: Option<bool>,
     pub filters: FiltersData,
     pub main_alg: MainAlgData,
+    pub general_stats: Option<GeneralStats>,
     pub serial_port: Option<String>,
     pub serial_baud: Option<u32>,
 }
@@ -107,11 +117,39 @@ pub struct HistoryRow {
     pub liters: String,
 }
 
+/// Бриф: одна строка журнала аварий.
+/// Тема: «Структуры» — именованный набор полей.
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub struct AlarmRow {
+    pub time_date: String,
+    pub message: String,
+}
+
+/// Бриф: один столбец статистики рабочих параметров (дата + значения по всем параметрам).
+/// Тема: «Структуры» — хранение по столбцам, а не по строкам.
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub struct OpsColumn {
+    pub date: String,
+    pub values: Vec<String>,
+}
+
+/// Бриф: статистика рабочих параметров (имена параметров + столбцы по датам).
+/// Тема: «Структуры» — column-oriented хранение.
+/// Тема: «Вектор» — Vec<T> для параметров и столбцов.
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub struct OpsStats {
+    pub parameters: Vec<String>,
+    pub columns: Vec<OpsColumn>,
+}
+
 /// Бриф: current-секция history.json.
 /// Тема: «Вектор» — Vec<T> как динамический массив.
+/// Тема: «Option<T>» — новые поля опциональны для обратной совместимости.
 #[derive(Serialize, Deserialize, Clone, Debug)]
 pub struct HistoryCurrent {
     pub filter_replacement_log: Vec<HistoryRow>,
+    pub alarm_log: Option<Vec<AlarmRow>>,
+    pub ops_stats: Option<OpsStats>,
 }
 
 /// Бриф: корневая структура history.json (без default).

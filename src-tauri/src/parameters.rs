@@ -2,8 +2,8 @@ use std::fs;
 use std::path::PathBuf;
 
 use crate::models::{
-    FilterData, FiltersData, GaugeData, MainAlgConcentrate, MainAlgData, MainAlgInput,
-    MainAlgLine, ParameterValues, Parameters,
+    FilterData, FiltersData, GaugeData, GeneralStats, MainAlgConcentrate, MainAlgData,
+    MainAlgInput, MainAlgLine, ParameterValues, Parameters,
 };
 
 /// Бриф: хранилище параметров — путь к файлу и данные в памяти.
@@ -85,6 +85,11 @@ impl ParametersStore {
                 pump_status: Some(true),
                 emk_status: Some(true),
             },
+            general_stats: Some(GeneralStats {
+                total_work_hours: Some(7539),
+                total_water_liters: Some(322345),
+                software_version: Some("1.01".to_string()),
+            }),
             serial_port: Some(default_serial_port()),
             serial_baud: Some(115_200),
         };

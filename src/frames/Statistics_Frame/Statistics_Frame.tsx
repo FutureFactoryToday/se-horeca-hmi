@@ -22,43 +22,15 @@ export default function Statistics_Frame({ navigate, goBack, goHome }: FrameProp
   return (
     <div className={classes.statisticsScreen}>
       <div className={classes.statisticsCanvas}>
-        <button
-          type="button"
-          className={classes.homeButton}
-          onClick={() => {
-            console.log("Statistics: Home clicked");
-            goHome();
-          }}
-          aria-label="Домой"
-        >
+        <button type="button" className={classes.homeButton} onClick={goHome} aria-label="Домой">
           <svg className={classes.homeArrow} viewBox="0 0 100 100" fill="none">
-            <path
-              d="M82 50H18M18 50L46 22M18 50L46 78"
-              stroke="#000000"
-              strokeWidth="12"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+            <path d="M82 50H18M18 50L46 22M18 50L46 78" stroke="#000000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
 
-        <button
-          type="button"
-          className={classes.backButton}
-          onClick={() => {
-            console.log("Statistics: Back clicked");
-            goBack();
-          }}
-          aria-label="Назад"
-        >
+        <button type="button" className={classes.backButton} onClick={goBack} aria-label="Назад">
           <svg className={classes.backArrow} viewBox="0 0 100 100" fill="none">
-            <path
-              d="M50 82V18M50 18L22 46M50 18L78 46"
-              stroke="#000000"
-              strokeWidth="12"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+            <path d="M50 82V18M50 18L22 46M50 18L78 46" stroke="#000000" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
 
@@ -67,10 +39,7 @@ export default function Statistics_Frame({ navigate, goBack, goHome }: FrameProp
         <button
           type="button"
           className={`${classes.menuButton} ${classes.menuButtonOne}`}
-          onClick={() => {
-            console.log("Statistics: Журнал замены фильтров");
-            navigate('frl');
-          }}
+          onClick={() => navigate('frl')}
         >
           Журнал замены фильтров
         </button>
@@ -78,7 +47,7 @@ export default function Statistics_Frame({ navigate, goBack, goHome }: FrameProp
         <button
           type="button"
           className={`${classes.menuButton} ${classes.menuButtonTwo}`}
-          onClick={() => console.log("Statistics: Журнал аварий (stub)")}
+          onClick={() => navigate('al')}
         >
           Журнал аварий
         </button>
@@ -86,7 +55,7 @@ export default function Statistics_Frame({ navigate, goBack, goHome }: FrameProp
         <button
           type="button"
           className={`${classes.menuButton} ${classes.menuButtonThree}`}
-          onClick={() => console.log("Statistics: Статистика рабочих парам-ов (stub)")}
+          onClick={() => navigate('ops')}
         >
           Статистика рабочих парам-ов
         </button>
@@ -94,7 +63,7 @@ export default function Statistics_Frame({ navigate, goBack, goHome }: FrameProp
         <button
           type="button"
           className={`${classes.menuButton} ${classes.menuButtonFour}`}
-          onClick={() => console.log("Statistics: Общая статистика (stub)")}
+          onClick={() => navigate('gs')}
         >
           Общая статистика
         </button>

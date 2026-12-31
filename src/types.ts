@@ -48,6 +48,12 @@ export interface MainAlgData {
   emk_status: boolean | null;
 }
 
+export interface GeneralStats {
+  total_work_hours: number | null;
+  total_water_liters: number | null;
+  software_version: string | null;
+}
+
 export interface ParameterValues {
   gauge_one: GaugeData;
   gauge_two: GaugeData;
@@ -57,6 +63,7 @@ export interface ParameterValues {
   sleep_enabled: boolean | null;
   filters: FiltersData;
   main_alg: MainAlgData;
+  general_stats: GeneralStats | null;
   serial_port: string | null;
   serial_baud: number | null;
 }
@@ -68,6 +75,23 @@ export interface HistoryRow {
   liters: string;
 }
 
+export interface AlarmRow {
+  time_date: string;
+  message: string;
+}
+
+export interface OpsColumn {
+  date: string;
+  values: string[];
+}
+
+export interface OpsStats {
+  parameters: string[];
+  columns: OpsColumn[];
+}
+
 export interface HistoryCurrent {
   filter_replacement_log: HistoryRow[];
+  alarm_log: AlarmRow[] | null;
+  ops_stats: OpsStats | null;
 }

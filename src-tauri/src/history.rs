@@ -1,7 +1,7 @@
 use std::fs;
 use std::path::PathBuf;
 
-use crate::models::{History, HistoryCurrent, HistoryRow};
+use crate::models::{AlarmRow, History, HistoryCurrent, HistoryRow, OpsColumn, OpsStats};
 
 /// Бриф: хранилище журнала — путь к файлу и данные в памяти.
 /// Тема: «Структуры» — структура с методами (impl).
@@ -31,6 +31,39 @@ impl HistoryStore {
     /// Бриф: начальные записи журнала.
     /// Тема: «Вектор» — vec![] для создания Vec.
     fn create_defaults() -> History {
+        let ops_parameters: Vec<String> = vec![
+            "Вход, бар".into(),
+            "ΔPм, бар".into(),
+            "Pвых, бар".into(),
+            "ТДСвход".into(),
+            "ТДС Л1".into(),
+            "ТДС Л2".into(),
+            "Вход, л".into(),
+            "Линия 1, л".into(),
+            "Линия 2, л".into(),
+            "Концент., л".into(),
+        ];
+
+        let ops_values: Vec<String> = vec![
+            "1.2-2.2".into(),
+            "0.12-0.12".into(),
+            "6.2-6.8".into(),
+            "343-370".into(),
+            "112-127".into(),
+            "30-55".into(),
+            "890".into(),
+            "360".into(),
+            "230".into(),
+            "300".into(),
+        ];
+
+        let ops_columns: Vec<OpsColumn> = (0..5)
+            .map(|_| OpsColumn {
+                date: "02.07.2025".into(),
+                values: ops_values.clone(),
+            })
+            .collect();
+
         History {
             current: HistoryCurrent {
                 filter_replacement_log: vec![
@@ -53,6 +86,21 @@ impl HistoryStore {
                     HistoryRow { date: "25.10.2026".into(), filter_type: "Мембрана ОО".into(), days: "350 д".into(), liters: "22100 л".into() },
                     HistoryRow { date: "01.07.2031".into(), filter_type: "Насос ВД".into(), days: "2190 д".into(), liters: "---- л".into() },
                 ],
+                alarm_log: Some(vec![
+                    AlarmRow { time_date: "10:35 01.07.2025".into(), message: "Низкое входное давление (Х.Х бар (по ДД1))".into() },
+                    AlarmRow { time_date: "10:35 01.07.2025".into(), message: "Низкое давление Н1 (Х.Х бар (по ДД2))".into() },
+                    AlarmRow { time_date: "10:35 01.07.2025".into(), message: "Низкий расход концентрата (Х.Х л/мин (по ВР1))".into() },
+                    AlarmRow { time_date: "10:35 01.07.2025".into(), message: "Нет подключения к сети".into() },
+                    AlarmRow { time_date: "10:35 01.07.2025".into(), message: "Неисправен насос высокого давления".into() },
+                    AlarmRow { time_date: "10:35 01.07.2025".into(), message: "Неисправен регулятор потока канала №1 (ВР1)".into() },
+                    AlarmRow { time_date: "10:35 01.07.2025".into(), message: "Неисправен регулятор потока канала №2 (ВР2)".into() },
+                    AlarmRow { time_date: "10:35 01.07.2025".into(), message: "Низкое входное напряжение".into() },
+                    AlarmRow { time_date: "10:35 01.07.2025".into(), message: "Н".into() },
+                ]),
+                ops_stats: Some(OpsStats {
+                    parameters: ops_parameters,
+                    columns: ops_columns,
+                }),
             },
         }
     }
