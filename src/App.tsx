@@ -1,36 +1,57 @@
 import { useState, useEffect, useRef, type MouseEvent } from 'react';
+import { invoke } from '@tauri-apps/api/core';
+import { listen } from '@tauri-apps/api/event';
 import classes from './App.module.css';
 import './global.css';
-import polygon2 from "./assets/Polygon 2.svg";
-import star2 from "./assets/Star 2.svg";
+import polygon2 from './assets/Polygon 2.svg';
+import star2 from './assets/Star 2.svg';
 
 import Modal_Frame_TDS_1 from './frames/modals/Modal_Frame_TDS-1/Modal_Frame_TDS-1';
 import Modal_Frame_TDS_2 from './frames/modals/Modal_Frame_TDS-2/Modal_Frame_TDS-2';
-
 import { FRAMES, type FrameName, type MainScreenStyle } from './frames/registry';
+import type { ParameterValues } from './types';
+
+const flowText = (v: number | null | undefined): string => {
+  if (v === null || v === undefined) return 'Err';
+  return v.toFixed(1).replace('.', ',');
+};
+
+const intText = (v: number | null | undefined): string => {
+  if (v === null || v === undefined) return 'Err';
+  return String(v);
+};
 
 export default function App() {
   const [isConnected] = useState(false);
   const [isDeviceConnected] = useState(false);
-  const [lastMessage] = useState("");
+  const [lastMessage] = useState('');
 
   const send = (command: string) => {
-    console.log("Send command:", command);
+    const data = Array.from(new TextEncoder().encode(command));
+    invoke('serial_send', { data }).catch((e) => {
+      console.error('serial_send failed:', e);
+    });
   };
 
-  const [gaugeOneData] = useState({
-    flow: "1,3",
-    ppm: 117,
-    number: 1,
-  });
+  const [params, setParams] = useState<ParameterValues | null>(null);
 
-  const [gaugeTwoData] = useState({
-    flow: "0,0",
-    ppm: 50,
-    number: 2,
-  });
+  useEffect(() => {
+    invoke<ParameterValues>('get_current_values')
+      .then(setParams)
+      .catch((e) => console.error('get_current_values:', e));
+  }, []);
 
-  const [daysCount] = useState(97);
+  useEffect(() => {
+    let unlisten: (() => void) | null = null;
+    listen<ParameterValues>('parameters-changed', (event) => {
+      setParams(event.payload);
+    }).then((f) => {
+      unlisten = f;
+    });
+    return () => {
+      if (unlisten) unlisten();
+    };
+  }, []);
 
   const [now, setNow] = useState(() => new Date());
   const [colonVisible, setColonVisible] = useState(true);
@@ -124,24 +145,24 @@ export default function App() {
             tabIndex={0}
             {...bindPress('gaugeTwo')}
             onClick={() => {
-              console.log("Gauge 2 clicked");
-              if (isConnected) send("gauge 2");
+              console.log('Gauge 2 clicked');
+              if (isConnected) send('gauge 2');
               setIsTds1ModalOpen(false);
               setIsTds2ModalOpen(true);
             }}
           >
             <div className={classes.gaugeFace} />
             <p className={classes.flowRateTwo}>
-              <span className={classes.flowValue}>{gaugeTwoData.flow}</span>
+              <span className={classes.flowValue}>{flowText(params?.gauge_two.flow)}</span>
               <span className={classes.flowSpace}>&nbsp;</span>
               <span className={classes.unit}>л/мин</span>
             </p>
             <p className={classes.ppmValueTwo}>
-              <span className={classes.ppmValue}>{gaugeTwoData.ppm}</span>
+              <span className={classes.ppmValue}>{intText(params?.gauge_two.ppm)}</span>
               <span className={classes.unit}>ppm</span>
             </p>
             <div className={classes.gaugeNumberBackgroundTwo} />
-            <div className={classes.gaugeNumberTwo}>{gaugeTwoData.number}</div>
+            <div className={classes.gaugeNumberTwo}>{intText(params?.gauge_two.number)}</div>
           </div>
 
           {/* Датчик 1 */}
@@ -153,27 +174,27 @@ export default function App() {
             tabIndex={0}
             {...bindPress('gaugeOne')}
             onClick={() => {
-              console.log("Gauge 1 clicked");
-              if (isConnected) send("gauge 1");
+              console.log('Gauge 1 clicked');
+              if (isConnected) send('gauge 1');
               setIsTds2ModalOpen(false);
               setIsTds1ModalOpen(true);
             }}
           >
             <div className={classes.gaugeFace} />
             <p className={classes.flowRateOne}>
-              <span className={classes.flowValue}>{gaugeOneData.flow}</span>
+              <span className={classes.flowValue}>{flowText(params?.gauge_one.flow)}</span>
               <span className={classes.flowSpace}>&nbsp;</span>
               <span className={classes.unit}>л/мин</span>
             </p>
             <p className={classes.ppmValueOne}>
-              <span className={classes.ppmValue}>{gaugeOneData.ppm}</span>
+              <span className={classes.ppmValue}>{intText(params?.gauge_one.ppm)}</span>
               <span className={classes.unit}>ppm</span>
             </p>
             <div className={classes.gaugeNumberBackgroundOne} />
-            <div className={classes.gaugeNumberOne}>{gaugeOneData.number}</div>
+            <div className={classes.gaugeNumberOne}>{intText(params?.gauge_one.number)}</div>
           </div>
 
-          {/* Интерактивный треугольник с надписью 97 ДНЕЙ */}
+          {/* Треугольник 97 ДНЕЙ */}
           <div
             className={`${classes.triangleButton} ${
               pressed === 'triangle' ? classes.trianglePressed : ''
@@ -182,13 +203,13 @@ export default function App() {
             tabIndex={0}
             {...bindPress('triangle')}
             onClick={() => {
-              console.log("Days/Triangle clicked");
-              if (isConnected) send("days reset");
+              console.log('Days/Triangle clicked');
+              if (isConnected) send('days reset');
             }}
           >
             <img className={classes.polygon} alt="Polygon" src={polygon2} />
             <p className={classes.days}>
-              <span className={classes.daysNumber}>{daysCount} </span>
+              <span className={classes.daysNumber}>{intText(params?.days_count)} </span>
               <span className={classes.daysLabel}>ДНЕЙ</span>
             </p>
           </div>
@@ -201,8 +222,8 @@ export default function App() {
             tabIndex={0}
             {...bindPress('star')}
             onClick={() => {
-              console.log("Star clicked");
-              if (isConnected) send("menu");
+              console.log('Star clicked');
+              if (isConnected) send('menu');
               navigate('menu');
             }}
           >
@@ -226,10 +247,10 @@ export default function App() {
             >
               <div className={classes.lightCardHeader}>
                 <span>1</span>
-                <span>0,0 л/мин</span>
+                <span>{flowText(params?.gauge_one.flow)} л/мин</span>
               </div>
-              <div className={classes.lightPpmBox}>50 ppm</div>
-              <div className={classes.lightPpmActual}>49 ppm</div>
+              <div className={classes.lightPpmBox}>{intText(params?.gauge_one.ppm)} ppm</div>
+              <div className={classes.lightPpmActual}>{intText(params?.gauge_one.ppm)} ppm</div>
             </div>
 
             <div
@@ -243,10 +264,10 @@ export default function App() {
             >
               <div className={classes.lightCardHeader}>
                 <span>2</span>
-                <span>1,2 л/мин</span>
+                <span>{flowText(params?.gauge_two.flow)} л/мин</span>
               </div>
-              <div className={classes.lightPpmBox}>120 ppm</div>
-              <div className={classes.lightPpmActual}>122 ppm</div>
+              <div className={classes.lightPpmBox}>{intText(params?.gauge_two.ppm)} ppm</div>
+              <div className={classes.lightPpmActual}>{intText(params?.gauge_two.ppm)} ppm</div>
             </div>
           </div>
 
@@ -260,7 +281,7 @@ export default function App() {
             type="button"
             className={classes.lightGearButton}
             onClick={() => {
-              console.log("Light screen gear clicked");
+              console.log('Light screen gear clicked');
               navigate('menu');
             }}
             aria-label="Меню"
